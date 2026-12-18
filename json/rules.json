@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "waiting": { ".read": "auth != null", ".write": "auth != null" },
+    "users": {
+      "$u": { "match": { ".read": "auth.uid === $u", ".write": "auth != null" } }
+    },
+    "chats": {
+      "$c": {
+        ".read": "auth != null && data.child('members').child(auth.uid).exists()",
+        ".write": "auth != null",
+        "msgs": { "$m": { ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 500" } }
+      }
+    },
+    "reports": { ".read": false, "$r": { ".write": "auth != null" } }
+  }
+}
